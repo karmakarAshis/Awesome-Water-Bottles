@@ -1,30 +1,126 @@
 #root {
-    max-width: 1280px;
+    max-width: 1400px;
     margin: 0 auto;
     padding: 2rem;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--background-start) 0%, var(--background-end) 100%);
+    transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
+}
 
+.theme-toggle-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}
+
+.theme-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: 30px;
+    background: var(--surface-light);
+    border: 1px solid var(--border-color);
+    color: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-speed) ease;
+}
+
+.theme-toggle-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-color);
+}
+
+.theme-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-icon-wrapper.dark {
+    background: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+}
+
+.theme-icon-wrapper.light {
+    background: rgba(99, 102, 241, 0.2);
+    color: #4f46e5;
+}
+
+.theme-toggle-btn:hover .theme-icon-wrapper {
+    transform: rotate(30deg) scale(1.1);
+}
+
+.theme-toggle-text {
+    letter-spacing: 0.3px;
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    animation: slideDown 0.6s ease-out;
+}
+
+.app-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 4px 20px rgba(100, 108, 255, 0.3);
+}
+
+.app-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 400;
 }
 
 .logo {
-    height: 6em;
-    padding: 1.5em;
-    will-change: filter;
-    transition: filter 300ms;
+    height: 8em;
+    padding: 2em;
+    margin: 2rem;
+    will-change: filter, transform;
+    transition: all var(--transition-speed) ease;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2));
 }
 
 .logo:hover {
-    filter: drop-shadow(0 0 2em green);
+    filter: drop-shadow(0 8px 24px rgba(100, 108, 255, 0.4));
+    transform: scale(1.05) rotate(5deg);
 }
 
 .logo.react:hover {
-    filter: drop-shadow(0 0 2em #61dafbaa);
+    filter: drop-shadow(0 8px 24px rgba(97, 218, 251, 0.4));
 }
 
 @keyframes logo-spin {
     from {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.1);
+    }
+    to {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+@keyframes spin-slow {
+    from {
         transform: rotate(0deg);
     }
-
     to {
         transform: rotate(360deg);
     }
@@ -32,14 +128,77 @@
 
 @media (prefers-reduced-motion: no-preference) {
     a:nth-of-type(2) .logo {
-        animation: logo-spin infinite 20s linear;
+        animation: logo-spin infinite 15s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .logo:not(.react) {
+        animation: spin-slow infinite 30s linear;
     }
 }
 
 .card {
-    padding: 2em;
+    padding: 2.5rem;
+    background: var(--surface-light);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+    transition: all var(--transition-speed) ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease;
+}
+
+.card:hover::after {
+    opacity: 1;
 }
 
 .read-the-docs {
-    color: #888;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+    opacity: 0.8;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    gap: 16px;
+}
+
+.spinner-large {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }

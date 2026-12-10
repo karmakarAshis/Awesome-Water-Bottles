@@ -1,16 +1,50 @@
-:root {
+:root, :root[data-theme="dark"] {
     font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
     line-height: 1.5;
     font-weight: 400;
 
-    color-scheme: light dark;
-    color: rgba(255, 255, 255, 0.87);
-    background-color: #242424;
+    color-scheme: dark;
+    color: rgba(255, 255, 255, 0.95);
+    background-color: #0a0a0a;
 
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    --primary-color: #646cff;
+    --primary-hover: #535bf2;
+    --secondary-color: #213547;
+    --accent-color: #ff6b6b;
+    --success-color: #4caf50;
+    --warning-color: #ff9800;
+    --surface-light: rgba(255, 255, 255, 0.05);
+    --surface-dark: rgba(0, 0, 0, 0.2);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.35);
+    --border-radius: 12px;
+    --transition-speed: 0.3s;
+    --background-start: #0f0f0f;
+    --background-end: #1a1a1a;
+    --text-muted: rgba(255, 255, 255, 0.6);
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    color: var(--secondary-color);
+    background-color: #f8fafc;
+    --primary-color: #3a86ff;
+    --primary-hover: #2a75ff;
+    --surface-light: rgba(0, 0, 0, 0.03);
+    --surface-dark: rgba(255, 255, 255, 0.9);
+    --border-color: rgba(0, 0, 0, 0.08);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.15);
+    --background-start: #f8fafc;
+    --background-end: #e2e8f0;
+    --text-muted: rgba(0, 0, 0, 0.6);
 }
 
 a {
@@ -35,37 +69,52 @@ h1 {
 }
 
 button {
-    border-radius: 8px;
-    border: 1px solid transparent;
-    padding: 0.6em 1.2em;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    padding: 0.8em 1.6em;
     font-size: 1em;
     font-weight: 500;
     font-family: inherit;
-    background-color: #bdbdbd;
+    background-color: var(--surface-light);
+    color: var(--primary-color);
     cursor: pointer;
-    transition: border-color 0.25s;
+    transition: all var(--transition-speed) ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+button:hover::before {
+    left: 100%;
 }
 
 button:hover {
-    border-color: #646cff;
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    background-color: var(--surface-dark);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
 }
 
 button:focus,
 button:focus-visible {
-    outline: 4px auto -webkit-focus-ring-color;
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(100, 108, 255, 0.2);
 }
 
-@media (prefers-color-scheme: light) {
-    :root {
-        color: #213547;
-        background-color: #ffffff;
-    }
-
-    a:hover {
-        color: green;
-    }
-
-    button {
-        background-color: #f9f9f9;
-    }
-}
